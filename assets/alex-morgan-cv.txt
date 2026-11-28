@@ -1,0 +1,20 @@
+Adedeji Adekoya
+Frontend Developer
+Portland, Oregon · hello@example.com
+
+PROFILE
+Early-career frontend developer focused on responsive, accessible user interfaces. Curious, collaborative, and committed to learning through practical projects.
+
+SKILLS
+HTML · CSS · JavaScript · React basics · Git & GitHub · Figma · Responsive design · Accessibility fundamentals
+
+PROJECT EXPERIENCE
+Sunday Market — Responsive neighborhood market directory concept.
+Little Habit — JavaScript habit tracker concept with local storage.
+Field Notes — Editorial landing page concept using semantic HTML and CSS.
+Pantry Pal — Recipe finder concept built with React fundamentals.
+
+EDUCATION
+Web Development Studies, 2024–2025
+
+This sample CV is starter content. Replace it with your own accurate details before sharing.
