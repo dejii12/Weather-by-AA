@@ -9,6 +9,8 @@ const weatherWords = {
   95: 'Thunderstorm', 96: 'Thunderstorm', 99: 'Thunderstorm',
 };
 
+const nigerianCities = ['Lagos', 'Abuja', 'Ibadan', 'Kano', 'Port Harcourt'];
+
 function weatherIcon(code) {
   if (code === 0 || code === 1) return '☀️';
   if (code === 2) return '⛅';
@@ -69,32 +71,9 @@ function App() {
     }
   }
 
-  // Try the browser's location once when the app opens.
+  // Start with Lagos so the app opens on a Nigerian city.
   useEffect(() => {
-    if (!navigator.geolocation) {
-      getWeather('Lagos');
-      return;
-    }
-    navigator.geolocation.getCurrentPosition(async (position) => {
-      setLoading(true);
-      try {
-        const { latitude, longitude } = position.coords;
-        const response = await fetch(
-          `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=5`,
-        );
-        if (!response.ok) throw new Error('Weather service is unavailable.');
-        const data = await response.json();
-        setWeather({ ...data, place: { name: 'Your location', admin1: '' } });
-        setCity('Your location');
-      } catch {
-        setError('Could not load your local weather. Search for a city instead.');
-      } finally {
-        setLoading(false);
-      }
-    }, () => {
-      // If location is not shared, show Lagos as a useful starting point.
-      getWeather('Lagos');
-    });
+    getWeather('Lagos');
   }, []);
 
   function showTemperature(celsius) {
@@ -115,22 +94,27 @@ function App() {
     <main className="weather-app">
       <header className="top-bar">
         <a className="brand" href="#home">Weather <span>by AA</span></a>
-        <span className="top-note">Made with curiosity in Nigeria</span>
+        <span className="top-note">A small project by AA</span>
       </header>
 
       <section className="welcome" id="home">
-        <p className="eyebrow">A LITTLE WEATHER CHECK-IN</p>
-        <h1>Before you head out,<br /><span>check the sky.</span></h1>
-        <p className="welcome-copy">From a bright Lagos afternoon to a rainy morning in Abuja, get a quick feel for the week ahead.</p>
+        <p className="eyebrow">HELLO FROM NIGERIA 🇳🇬</p>
+        <h1>Check the weather<br /><span>in your city.</span></h1>
+        <p className="welcome-copy">I’m learning React, and this is my simple weather app. Search a Nigerian city to see today’s weather and the five-day forecast.</p>
 
         <form className="search-form" onSubmit={submitSearch}>
           <label className="sr-only" htmlFor="city-search">Search for a city</label>
           <span className="search-icon" aria-hidden="true">⌕</span>
-          <input id="city-search" value={city} onChange={(event) => setCity(event.target.value)} placeholder="Search a city — try Lagos or Abuja" />
+          <input id="city-search" value={city} onChange={(event) => setCity(event.target.value)} placeholder="Type a city, like Lagos or Abuja" />
           <button type="submit" disabled={loading}>{loading ? 'Looking…' : 'Search'}</button>
         </form>
 
-        <div className="recent-searches"><span>{recentCities.length ? 'Recent:' : 'Try:'}</span>{(recentCities.length ? recentCities : ['Lagos', 'Abuja', 'Ibadan', 'Kano']).map((name) => <button type="button" key={name} onClick={() => getWeather(name)}>{name}</button>)}</div>
+        <div className="recent-searches">
+          <span>{recentCities.length ? 'Recent or try:' : 'Try a city:'}</span>
+          {Array.from(new Set([...recentCities, ...nigerianCities])).slice(0, 5).map((name) => (
+            <button type="button" key={name} onClick={() => getWeather(name)}>{name}</button>
+          ))}
+        </div>
       </section>
 
       {error && <p className="message error-message" role="alert">{error}</p>}
@@ -172,7 +156,7 @@ function App() {
       )}
 
       {!weather && !loading && !error && <div className="empty-state"><span aria-hidden="true">🌤️</span><p>Your forecast will show up here.</p></div>}
-      <footer><span>Weather by AA</span><span>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span><span>Nigeria 🇳🇬</span></footer>
+      <footer><span>Weather by AA</span><span>Weather data: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span><span>Made while learning React 🇳🇬</span></footer>
     </main>
   );
 }

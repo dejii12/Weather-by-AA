@@ -1,6 +1,6 @@
 # Weather by AA
 
-A small weather app made while learning React, with Lagos-inspired earthy colors and a few Nigerian cities ready to try. It uses simple state, one main component, and a few helper functions so the code is approachable for a beginner.
+A simple weather app I am making while learning React. The page has one light green background and starts with Nigerian cities such as Lagos, Abuja, Ibadan, and Kano.
 
 ## Run it on a Mac
 
@@ -16,7 +16,7 @@ Opening `index.html` directly will show an error because React needs the local a
 - See a five-day forecast.
 - Switch between Celsius and Fahrenheit.
 - See loading and error messages while weather is fetched.
-- Try to use your location on first load (allow the browser prompt); Lagos is the starting city if location is unavailable or declined.
+- Show Lagos on first load, with quick buttons for other Nigerian cities.
 - Keep the five most recent city searches in this browser.
 
 Weather comes from Open-Meteo's free geocoding and forecast APIs. This project does not need an API key. It needs an internet connection to search and load forecasts.
@@ -28,3 +28,15 @@ Weather comes from Open-Meteo's free geocoding and forecast APIs. This project d
 - `src/main.jsx` starts the React app.
 
 The code is intentionally kept fairly simple. When learning, try changing the colors, adding a new weather detail, or splitting one section into its own component.
+
+## Publish on GitHub Pages
+
+This project is configured for a GitHub repository named `weather-by-aa`. Push the project to the `main` branch, then open the repository's Settings → Pages and choose GitHub Actions as the source. The workflow in `.github/workflows/deploy.yml` builds the app and publishes it automatically. The site address will be `https://YOUR-USERNAME.github.io/weather-by-aa/`.
+
+If you choose a different repository name, update the `base` value in `vite.config.js` to `/<your-repository-name>/` before publishing.
+
+## Put it on Netlify
+
+The `netlify.toml` file tells Netlify how to build the app. Connect your GitHub repository to Netlify and choose **Add new project → Import an existing project**. Netlify will run `npm run build` and publish the `dist` folder. The app uses the normal website address on Netlify, so no API key or extra setup is needed.
+
+Weather data comes from Open-Meteo. The browser needs an internet connection to search cities and get forecasts.
